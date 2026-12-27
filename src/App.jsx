@@ -4,6 +4,7 @@ const github = 'https://github.com/Arslan30000';
 const linkedin = 'https://www.linkedin.com/in/muhammad-arslan-6787932b9/';
 const email = 'mailto:muhammadarslan30000@gmail.com';
 
+
 const projects = [
   { name: 'ChronoRift OS', stack: 'C++ · Linux · pthreads', repo: 'ChronoRift-OS', description: 'A tactical RPG where player and AI processes coordinate through shared memory on Ubuntu.' },
   { name: 'Repository Auditing Agent', stack: 'Python · GitHub Actions', repo: 'devops-repository-auditing-agent', description: 'A Python CLI that reviews public repositories and attaches a source file and line to each finding.' },
@@ -28,16 +29,21 @@ function AutoPulse() {
         <p className="eyebrow">Final-year project · In development</p>
         <h3>AutoPulse AI</h3>
         <p>A Flutter app that reads vehicle data over Bluetooth OBD-II and records drives for later review.</p>
-        <p>I built the live monitor and SQLite recording workflow, including explicit disconnected and stale states. Signed-in users can back up recordings to Supabase. The AI diagnostics are still a prototype.</p>
-        <a className="text-link" href={github + '/autoPulse-mobile'}>View source <span aria-hidden="true">↗</span></a>
+        <p>I built the live monitor and SQLite recording workflow, with Supabase backup for signed-in users. The dashboard shows when a reading is stale or the adapter is disconnected, so an old value can’t be mistaken for a live one. AI diagnostics are still a prototype.</p>
+        <a className="text-link" href={github + '/autoPulse-mobile'}>View AutoPulse source <span aria-hidden="true">↗</span></a>
       </div>
       <div className="device-stage">
-        <div className="screen-picker" aria-label="AutoPulse screenshots">
+        <div className="screen-picker" role="group" aria-label="AutoPulse screenshots">
           {screens.map(({ label }, index) => (
-            <button key={label} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>{label}</button>
+            <button key={label} type="button" aria-pressed={index === active} aria-controls="autopulse-screen" onClick={() => setActive(index)}>{label}</button>
           ))}
         </div>
-        <img className="phone-screen" src={'/work/' + screen.image} alt={screen.alt} width="698" height="1600" />
+        <figure id="autopulse-screen" className="screen-figure">
+          <a className="screen-image-link" href={'/work/' + screen.image} aria-label={'Open full-size AutoPulse screenshot: ' + screen.label}>
+            <img className="phone-screen" src={'/work/' + screen.image} alt={screen.alt} width="698" height="1600" loading="lazy" decoding="async" />
+          </a>
+          <figcaption aria-live="polite">{screen.label} · Open image to view full size</figcaption>
+        </figure>
       </div>
     </article>
   );
@@ -55,18 +61,23 @@ export default function App() {
           <a href="#contact">Contact</a>
         </nav>
       </header>
-      <main id="main" className="page-width">
+      <main id="main" className="page-width" tabIndex={-1}>
         <section className="intro" id="top" aria-labelledby="intro-title">
-          <p className="eyebrow">Software developer · Islamabad, Pakistan</p>
-          <h1 id="intro-title">Muhammad<br />Arslan<span>.</span></h1>
-          <div className="intro-details">
-            <p>I build web apps, backend APIs, and mobile tools. I’m finishing my BS in Computer Science at FAST-NUCES in June 2027.</p>
-            <div className="links">
-              <a className="primary-link" href="#work">See my work <span aria-hidden="true">↓</span></a>
-              <a href={github}>GitHub ↗</a>
-              <a href={linkedin}>LinkedIn ↗</a>
+          <div className="intro-copy">
+            <p className="eyebrow">Software developer · Islamabad, Pakistan</p>
+            <h1 id="intro-title">Muhammad<br />Arslan<span>.</span></h1>
+            <div className="intro-details">
+              <p>I build web apps, backend APIs, and mobile tools. I’m finishing my BS in Computer Science at FAST-NUCES in June 2027.</p>
+              <div className="links">
+                <a className="primary-link" href="#work">See my work <span aria-hidden="true">↓</span></a>
+                <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
+                <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </div>
+          <figure className="intro-portrait">
+            <img src="/work/muhammad-arslan.webp" alt="Muhammad Arslan" width="1000" height="1480" fetchPriority="high" />
+          </figure>
         </section>
 
         <section id="work" aria-labelledby="work-title">
@@ -77,8 +88,8 @@ export default function App() {
               <p className="eyebrow">Next.js · Python · PostgreSQL</p>
               <h3>GariLeloAI</h3>
               <p>A used-car search tool for Pakistan that turns plain-language requests into structured listing filters.</p>
-              <p>I built the search API and automated listing collection with Python, Playwright, and GitHub Actions.</p>
-              <a className="text-link" href={github + '/GariLeloAI'}>View source <span aria-hidden="true">↗</span></a>
+              <p>I built the search API and automated listing collection with Python, Playwright, and GitHub Actions. Listings with no seller price needed a separate path so they wouldn’t be treated as zero-cost cars.</p>
+              <a className="text-link" href={github + '/GariLeloAI'}>View GariLeloAI source <span aria-hidden="true">↗</span></a>
             </div>
             <img className="search-screen" src="/work/garilelo-search.png" loading="lazy" decoding="async" alt="GariLeloAI’s car search interface with a natural-language search field." />
           </article>
@@ -109,7 +120,7 @@ export default function App() {
       <footer id="contact" className="page-width contact">
         <h2>Get in touch</h2>
         <p>Open to remote software roles now and on-site roles in Islamabad from June 2027.</p>
-        <div className="links"><a className="primary-link" href={email}>Email me ↗</a><a href={linkedin}>LinkedIn ↗</a><a href={github}>GitHub ↗</a></div>
+        <div className="links"><a className="primary-link" href={email}>Email me <span aria-hidden="true">↗</span></a><a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a><a href={github}>GitHub <span aria-hidden="true">↗</span></a></div>
       </footer>
     </>
   );
